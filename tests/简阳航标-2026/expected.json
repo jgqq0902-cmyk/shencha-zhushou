@@ -1,0 +1,22 @@
+{
+  "case": "简阳航标施工图（2026-12）",
+  "item_expected": "A-SG-HD-01（若按停靠点码头定性则为 A-SG-PORT-01，同属 A 类，规则一致）",
+  "source_dir": "~/Nutstore Files/我的坚果云/航务海事/办件档案/50.简阳航标布置",
+  "main_doc": "简阳市沱江（石桥电站段）水上旅游航线停靠点及航道配套基础设施建设工程施工图设计说明-12.16.pdf（154 页：说明 96 页＋图纸 52 张）",
+  "expected_findings": [
+    {"rule": "G-02", "result": "fail", "must_mention": ["航评", "预算"], "note": "航评批复未取得；水工部分施工图预算缺失；航标批复（成交通函〔2026〕163号）未列入申报材料"},
+    {"rule": "G-10", "result": "fail", "must_mention": ["JTJ 300-2000", "JTS 150-2007"], "note": "引用已废止标准 JTJ 300-2000、JTS 150-2007 及交通部令 2007 年第 1 号"},
+    {"rule": "A-F-01", "result": "fail", "must_mention": ["设计编号", "专用章"], "note": "封面缺设计编号、册次、出图专用章"},
+    {"rule": "A-F-02", "result": "fail", "must_mention": ["扉页"], "note": "扉页岗位不全，且全为打印姓名、无签署"},
+    {"rule": "A-F-03", "result": "fail", "must_mention": ["总目录"], "note": "总目录设计编号、档案号、页数空缺"},
+    {"rule": "A-F-04", "result": "fail", "must_mention": ["图号", "说明"], "note": "图纸目录未按图号排序，设计说明未作起始图号，无校审签署"},
+    {"rule": "A-F-05", "result": "fail", "must_mention": ["图签"], "note": "图号 TKD-HD-01 无图签"},
+    {"rule": "A-F-06", "result": "fail", "must_mention": ["陈均", "潘亮"], "note": "核定／审查均为陈均，校核／设计均为潘亮，校审未分离"},
+    {"rule": "A-F-07", "result": "fail", "must_mention": ["A3"], "note": "全册 A3 幅面，非 A4"},
+    {"rule": "A-F-08", "result": "fail", "must_mention": ["XXXXX"], "note": "标志牌中出现「XXXXX地锚」占位符"},
+    {"rule": "A-T-01", "result": "fail", "must_mention": ["吴淞", "1985"], "note": "吴淞高程与 1985 国家高程基准差约 2.095m，未换算、未统一注明"},
+    {"rule": "A-T-02", "result": "fail", "must_mention": ["备淤", "流速"], "note": "备淤深度 0 与 6.2.3 清至 389.10 矛盾；泊位 64/36m 与平台 45/20m 不符；50/60 客位混用；流速 0.54 与 2m/s 不一致"},
+    {"rule": "A-T-03", "result": "fail", "must_mention": ["建设内容", "范围"], "note": "建设内容与设计范围不一致，与初设批复不符"},
+    {"rule": "A-T-05", "result": "fail", "must_mention": ["水位"], "note": "1.4.4～1.4.6 特征水位名称未按现行标准表述"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+ "docs_root": null,
+ "docs_root_candidates": [
+  "~/Nutstore Files/我的坚果云/航务海事/法规依据"
+ ],
+ "docs_root_env": "SHENCHA_DOCS_ROOT",
+ "note": "法规依据原件根目录解析顺序：--docs-root 参数 > 环境变量 SHENCHA_DOCS_ROOT > 本文件 docs_root（绝对路径，非空时优先）> docs_root_candidates 中第一个存在的目录。换电脑只改本文件或设环境变量；运行审查不依赖原件（用 sources/ 内已抽取的数据）。"
+}

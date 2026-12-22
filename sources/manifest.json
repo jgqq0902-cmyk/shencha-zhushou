@@ -1,0 +1,618 @@
+{
+ "as_of": "2026-12-22",
+ "note": "id 为规则 basis.src 的取值；text_layer=false 的文件为扫描件/不可解析，条文须读图核对。",
+ "docs": [
+  {
+   "id": "FL-PORT",
+   "title": "中华人民共和国港口法（2018修正）",
+   "category": "法律",
+   "file": "01 法律法规规章/港口/中华人民共和国港口法（2018修正）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "FL-SC-PORT",
+   "title": "四川省港口管理条例（2009）",
+   "category": "地方性法规",
+   "file": "01 法律法规规章/港口/四川省港口管理条例（2009）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-DGR",
+   "title": "港口危险货物安全管理规定（2023修正）",
+   "category": "部门规章",
+   "file": "01 法律法规规章/港口/港口危险货物安全管理规定（2023修正）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-PORT-ENGC",
+   "title": "港口工程建设管理规定（2019修正）",
+   "category": "部门规章",
+   "file": "01 法律法规规章/港口/港口工程建设管理规定（2019修正）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-PORT-OP",
+   "title": "港口经营管理规定",
+   "category": "部门规章",
+   "file": "01 法律法规规章/港口/港口经营管理规定.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-INLAND",
+   "title": "中华人民共和国内河交通安全管理条例（2019修订）",
+   "category": "行政法规",
+   "file": "01 法律法规规章/综合与安全生产/中华人民共和国内河交通安全管理条例（2019修订）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "FL-SAFE",
+   "title": "中华人民共和国安全生产法（2021修正）",
+   "category": "法律",
+   "file": "01 法律法规规章/综合与安全生产/中华人民共和国安全生产法（2021修正）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-SAFE-CONSTR",
+   "title": "公路水运工程安全生产监督管理办法（2017年交通运输部令第25号）",
+   "category": "部门规章",
+   "file": "01 法律法规规章/综合与安全生产/公路水运工程安全生产监督管理办法（2017年交通运输部令第25号）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "FL-SC-WATER",
+   "title": "四川省水路交通管理条例",
+   "category": "地方性法规",
+   "file": "01 法律法规规章/综合与安全生产/四川省水路交通管理条例.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-ATON",
+   "title": "中华人民共和国航标条例（2011修订）",
+   "category": "行政法规",
+   "file": "01 法律法规规章/航道/中华人民共和国航标条例（2011修订）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "FL-CHANNEL",
+   "title": "中华人民共和国航道法（2026修正）",
+   "category": "法律",
+   "file": "01 法律法规规章/航道/中华人民共和国航道法（2026修正）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-CHANNEL",
+   "title": "中华人民共和国航道管理条例（2008修订）",
+   "category": "行政法规",
+   "file": "01 法律法规规章/航道/中华人民共和国航道管理条例（2008修订）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "FL-SC-CHANNEL",
+   "title": "四川省航道条例（2026修订）",
+   "category": "地方性法规",
+   "file": "01 法律法规规章/航道/四川省航道条例（2026修订）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-HDGC",
+   "title": "航道工程建设管理规定（2019年交通运输部令第44号）",
+   "category": "部门规章",
+   "file": "01 法律法规规章/航道/航道工程建设管理规定（2019年交通运输部令第44号）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-HP-REVIEW",
+   "title": "航道通航条件影响评价审核管理办法（2019修正）",
+   "category": "部门规章",
+   "file": "01 法律法规规章/航道/航道通航条件影响评价审核管理办法（2019修正）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-LOCK",
+   "title": "通航建筑物运行管理办法（2026修正）",
+   "category": "部门规章",
+   "file": "01 法律法规规章/航道/通航建筑物运行管理办法（2026修正）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-WT",
+   "title": "国内水路运输管理条例【2023-07-20】",
+   "category": "行政法规",
+   "file": "01 法律法规规章/水路运输/国内水路运输管理条例【2023-07-20】.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-WT-RULE",
+   "title": "国内水路运输管理规定",
+   "category": "部门规章",
+   "file": "01 法律法规规章/水路运输/国内水路运输管理规定.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-WT-AGENT",
+   "title": "国内水路运输辅助业管理规定",
+   "category": "部门规章",
+   "file": "01 法律法规规章/水路运输/国内水路运输辅助业管理规定.doc",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "GUIDE-WT-QUOTA",
+   "title": "海务、机务管理人员最低配额表（人）",
+   "category": "工作手册",
+   "file": "01 法律法规规章/水路运输/海务、机务管理人员最低配额表（人）.doc",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-SHIPREG-RULE",
+   "title": "中华人民共和国船舶登记办法（2016年交通运输部令第85号）",
+   "category": "部门规章",
+   "file": "01 法律法规规章/船舶与船员/中华人民共和国船舶登记办法（2016年交通运输部令第85号）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "REG-SHIPREG",
+   "title": "中华人民共和国船舶登记条例（2014修订）",
+   "category": "行政法规",
+   "file": "01 法律法规规章/船舶与船员/中华人民共和国船舶登记条例（2014修订）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "GUIDE-MSA-REVIEW-1",
+   "title": "海事政务服务审核工作指南（第一批）",
+   "category": "工作手册",
+   "file": "06 工作手册与参考资料/海事政务服务审核工作指南（第一批）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "GUIDE-MSA-2024",
+   "title": "海事政务服务指南（2024年）",
+   "category": "工作手册",
+   "file": "06 工作手册与参考资料/海事政务服务指南（2024年）.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "GUIDE-SHIPREG-MANUAL",
+   "title": "船舶登记工作指导手册",
+   "category": "工作手册",
+   "file": "06 工作手册与参考资料/船舶登记工作指导手册.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "GUIDE-SHIPREG",
+   "title": "船舶登记工作规程",
+   "category": "工作规程",
+   "file": "06 工作手册与参考资料/船舶登记工作规程.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "JTS110-7-2013",
+   "title": "JTS 110-7-2013 水运工程施工图文件编制规定",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 110-7-2013 水运工程施工图文件编制规定.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS120-1-2018",
+   "title": "JTS 120-1-2018 跨越和穿越航道工程航道通航条件影响评价报告编制规定",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 120-1-2018 跨越和穿越航道工程航道通航条件影响评价报告编制规定.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS120-2-2018",
+   "title": "JTS 120-2-2018 拦河闸坝工程航道通航条件影响评价报告编制规定",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 120-2-2018 拦河闸坝工程航道通航条件影响评价报告编制规定.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS120-3-2018",
+   "title": "JTS 120-3-2018 临河临湖临海工程航道通航条件影响评价报告编制规定",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 120-3-2018 临河临湖临海工程航道通航条件影响评价报告编制规定.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS123-2019",
+   "title": "JTS 123-2019 通航建筑物运行方案编制导则",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 123-2019 通航建筑物运行方案编制导则.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS125-1-2021",
+   "title": "JTS 125-1-2021 港口工程竣工验收规程",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 125-1-2021 港口工程竣工验收规程.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS125-2-2024",
+   "title": "JTS 125-2-2024 航道工程竣工验收规程",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 125-2-2024 航道工程竣工验收规程.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS141-2011",
+   "title": "JTS 141-2011 水运工程设计通则",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 141-2011 水运工程设计通则.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS147-2017",
+   "title": "JTS 147-2017 水运工程地基设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 147-2017 水运工程地基设计规范.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "JTS149-2018",
+   "title": "JTS 149-2018 水运工程环境保护设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 149-2018 水运工程环境保护设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS154-2018",
+   "title": "JTS 154-2018 防波堤与护岸设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 154-2018 防波堤与护岸设计规范.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "JTS155-2019",
+   "title": "JTS 155-2019 码头岸电设施建设技术规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 155-2019 码头岸电设施建设技术规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS158-2019",
+   "title": "JTS 158-2019 油气化工码头设计防火规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 158-2019 油气化工码头设计防火规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS165-2025",
+   "title": "JTS 165-2025 海港总体设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 165-2025 海港总体设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS166-2020",
+   "title": "JTS 166-2020 河港总体设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 166-2020 河港总体设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS167-2018",
+   "title": "JTS 167-2018 码头结构设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 167-2018 码头结构设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS176-2020",
+   "title": "JTS 176-2020 港口危险货物集装箱堆场设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 176-2020 港口危险货物集装箱堆场设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS180-2-2011",
+   "title": "JTS 180-2-2011 运河通航标准",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 180-2-2011 运河通航标准.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS180-3-2018",
+   "title": "JTS 180-3-2018 海轮航道通航标准",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 180-3-2018 海轮航道通航标准.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS180-4-2020",
+   "title": "JTS 180-4-2020 长江干线通航标准",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 180-4-2020 长江干线通航标准.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS181-2016",
+   "title": "JTS 181-2016 航道工程设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 181-2016 航道工程设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS182-1-2026",
+   "title": "JTS 182-1-2026 航运枢纽总体设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 182-1-2026 航运枢纽总体设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS204-2023",
+   "title": "JTS 204-2023 水运工程爆破技术规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 204-2023 水运工程爆破技术规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS224-2016",
+   "title": "JTS 224-2016 航道整治工程施工规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 224-2016 航道整治工程施工规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS305-2025",
+   "title": "JTS 305-2025 船闸总体设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS 305-2025 船闸总体设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS-T108-1-2019",
+   "title": "JTS-T 108-1-2019 危险货物港口建设项目安全预评价规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS-T 108-1-2019 危险货物港口建设项目安全预评价规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS-T108-2-2019",
+   "title": "JTS-T 108-2-2019 危险货物港口建设项目安全验收评价规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS-T 108-2-2019 危险货物港口建设项目安全验收评价规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS-T108-3-2019",
+   "title": "JTS-T 108-3-2019 危险货物港口建设项目安全设施设计专篇编制规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS-T 108-3-2019 危险货物港口建设项目安全设施设计专篇编制规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS-T110-4-2025",
+   "title": "JTS-T 110-4-2025 港口工程初步设计文件编制规定",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS-T 110-4-2025 港口工程初步设计文件编制规定.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS-T110-5-2025",
+   "title": "JTS-T 110-5-2025 航道工程初步设计文件编制规定",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS-T 110-5-2025 航道工程初步设计文件编制规定.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS-T142-1-2019",
+   "title": "JTS-T 142-1-2019港口与航道工程制图标准",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS-T 142-1-2019港口与航道工程制图标准.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS-T150-2022",
+   "title": "JTS-T 150-2022 水运工程节能设计规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS-T 150-2022 水运工程节能设计规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "JTS-T181-1-2020",
+   "title": "JTS-T 181-1-2020 内河航标技术规范",
+   "category": "行业标准",
+   "file": "02 标准规范/水运工程行业标准（JTS）/JTS-T 181-1-2020 内河航标技术规范.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "GB30035-2021",
+   "title": "GB 30035-2021 船员健康检查要求",
+   "category": "国家标准",
+   "file": "02 标准规范/国家标准（GB）/GB 30035-2021 船员健康检查要求.pdf",
+   "status": "现行",
+   "text_layer": true,
+   "note": ""
+  },
+  {
+   "id": "GB38030.1-2019",
+   "title": "GB 38030.1-2019 内河过闸运输船舶标准船型主尺度系列 第1部分 长江水系",
+   "category": "国家标准",
+   "file": "02 标准规范/国家标准（GB）/GB 38030.1-2019 内河过闸运输船舶标准船型主尺度系列 第1部分 长江水系.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  },
+  {
+   "id": "GB50139-2014-REV2026",
+   "title": "GB 50139-2014 内河通航标准 局部修订条文（住建部公告2026年第151号）",
+   "category": "国家标准（局部修订）",
+   "file": "02 标准规范/国家标准（GB）/GB 50139-2014 内河通航标准 局部修订条文（住建部公告2026年第151号）.pdf",
+   "status": "2027-01-01 起施行",
+   "text_layer": false,
+   "note": "GB 50139-2014 局部修订条文（住建部公告 2026 年第 151 号）"
+  },
+  {
+   "id": "GB50139-2014",
+   "title": "GB 50139-2014 内河通航标准",
+   "category": "国家标准",
+   "file": "02 标准规范/国家标准（GB）/GB 50139-2014 内河通航标准.pdf",
+   "status": "现行",
+   "text_layer": false,
+   "note": ""
+  }
+ ],
+ "obsolete_citations": [
+  {
+   "cited": "JTJ 300-2000",
+   "status": "已废止",
+   "successor": "JTS 154-2018（库内已收）",
+   "verified": true
+  },
+  {
+   "cited": "JTS 150-2007",
+   "status": "已废止",
+   "successor": "JTS/T 150-2022（库内已收）",
+   "verified": true
+  },
+  {
+   "cited": "JTJ 206-96",
+   "status": "已废止",
+   "successor": "JTS/T 142-1-2019（库内已收）",
+   "verified": true
+  },
+  {
+   "cited": "JTJ 311-97",
+   "status": "已废止",
+   "successor": "JTS 180-3-2018（库内已收）",
+   "verified": true
+  },
+  {
+   "cited": "JTS 180-4-2015",
+   "status": "已被替代",
+   "successor": "JTS 180-4-2020（库内已收）",
+   "verified": true
+  },
+  {
+   "cited": "交通部令2007年第1号",
+   "status": "已废止",
+   "successor": "交通运输部令2017年第25号《公路水运工程安全生产监督管理办法》（库内已收）",
+   "verified": true
+  }
+ ],
+ "missing": [
+  {
+   "id": "REG-WT-AGENT",
+   "title": "国内水路运输辅助业管理规定（可读 PDF 版）",
+   "why": "库内仅有 .doc，无文字层不可解析；E-BA-03 只能转引指南与备案要求"
+  }
+ ]
+}
