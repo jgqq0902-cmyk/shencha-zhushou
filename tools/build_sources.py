@@ -294,7 +294,7 @@ def cjk_join(t):
     """去掉 PDF 为对齐在汉字/全角标点之间插入的空格；再把「1. 4. 1」并成「1.4.1」。"""
     t = re.sub(r"(?<=[%s])[ \t]+(?=[%s])" % (CJK, CJK), "", t)
     t = re.sub(r"(?<=[\u4e00-\u9fff])[ \t]+(?=[0-9A-Za-z])|(?<=[0-9A-Za-z])[ \t]+(?=[\u4e00-\u9fff])", "", t)
-    return re.sub(r"(\d)\.\s+(?=\d)", r"\1.", t)
+    return re.sub(r"(\d)\.[ \t]+(?=\d)", r"\1.", t)
 
 
 def numeric_excerpt(d):
