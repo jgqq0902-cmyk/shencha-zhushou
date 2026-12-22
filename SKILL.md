@@ -95,7 +95,7 @@ tools/build_sources.py     从「法规依据」目录重建 guides/manifest/条
   "item": {"code": "A-SG-HD-01", "name": "中央财政事权以外的航道工程建设项目施工图设计审批（设区的市级）（初次审批）"},
   "applicant": "…",
   "files": [{"name": "…设计说明-12.16.pdf", "pages": 154, "version": "2026-12-16", "locked": true}],
-  "rules_ver": "2026.12.22-r3",
+  "rules_ver": "2026.12.22-r4",
   "sources_as_of": "2026-12-22",
   "conclusion": "补正",
   "findings": [
@@ -128,7 +128,7 @@ tools/build_sources.py     从「法规依据」目录重建 guides/manifest/条
 ## 7. 人工裁定与回写（闭环）
 
 - 所有 `uncertain` 送人：确认后回写规则（细化 `method`）或改判；你的裁定作为规则下一版依据。
-- `rule_candidates` 经确认入表：补 rule 到对应类文件、`basis` 指向已入摘录的条文，统一升 `version`（五份文件同一版本号，如 `2026.12.22-r3`）。
+- `rule_candidates` 经确认入表：补 rule 到对应类文件、`basis` 指向已入摘录的条文，统一升 `version`（五份文件同一版本号，如 `2026.12.22-r4`）。
 - 标准替代／新规施行：只改 `sources/manifest.json`（docs 状态、obsolete_citations），跑一次 `tests/selftest.py`。
 
 ## 8. 维护
