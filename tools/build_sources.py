@@ -192,6 +192,7 @@ GUIDE_IDS = [
     ("海事政务服务指南（2024年）", "GUIDE-MSA-2024", "工作手册"),
     ("海事政务服务审核工作指南（第一批）", "GUIDE-MSA-REVIEW-1", "工作手册"),
     ("海务、机务管理人员最低配额表", "GUIDE-WT-QUOTA", "工作手册"),
+    ("航运企业落实安全生产主体责任指南", "GUIDE-SHIP-SAFE", "规范性文件"),
 ]
 OBSOLETE = [
     {"cited": "JTJ 300-2000", "status": "已废止", "successor": "JTS 154-2018（库内已收）", "verified": True},
@@ -281,6 +282,66 @@ EXCERPT_IDS = ["FL-PORT", "FL-CHANNEL", "FL-SAFE", "REG-INLAND", "REG-CHANNEL", 
                "REG-WT", "REG-DGR", "REG-PORT-OP", "REG-HDGC", "REG-LOCK", "REG-WT-RULE",
                "FL-SC-PORT", "FL-SC-CHANNEL", "FL-SC-WATER", "GUIDE-SHIPREG",
                "REG-PORT-ENGC", "REG-HP-REVIEW", "REG-SHIPREG", "REG-SHIPREG-RULE", "REG-SAFE-CONSTR"]
+# 按自身「1.1 / 2.3.1 / 3.1.1.1」编号分条（不是「第X条」体例）的规范性文件/指南
+NUM_EXCERPT_IDS = ["GUIDE-SHIP-SAFE"]
+
+CJK = r"\u4e00-\u9fff，。、；：？！（）《》“”‘’〔〕％%"
+NUM_CLAUSE_RE = re.compile(r"^(\d+(?:\.\d+){2,3})\s*(\S.*)$")
+NUM_HEAD_RE = re.compile(r"^(\d{1,2}(?:\.\d+)?)([^\d.\s].*)$")
+
+
+def cjk_join(t):
+    """去掉 PDF 为对齐在汉字/全角标点之间插入的空格；再把「1. 4. 1」并成「1.4.1」。"""
+    t = re.sub(r"(?<=[%s])[ \t]+(?=[%s])" % (CJK, CJK), "", t)
+    t = re.sub(r"(?<=[\u4e00-\u9fff])[ \t]+(?=[0-9A-Za-z])|(?<=[0-9A-Za-z])[ \t]+(?=[\u4e00-\u9fff])", "", t)
+    return re.sub(r"(\d)\.\s+(?=\d)", r"\1.", t)
+
+
+def numeric_excerpt(d):
+    """逐页清洗后按编号切条，返回 (md 文本, {编号: 页码})。"""
+    p = os.path.join(ROOT, d["file"])
+    raw = subprocess.run(["pdftotext", "-layout", p, "-"], capture_output=True,
+                         encoding="utf-8", errors="replace").stdout
+    clauses, seen = [], set()
+    cur = None  # [no, page, [body lines]]
+
+    def flush():
+        if cur is not None and cur[0] not in seen:
+            seen.add(cur[0])
+            clauses.append((cur[0], cur[1], cur[0] + " " + "".join(cur[2])))
+
+    for pgno, pg in enumerate(raw.split("\f"), 1):
+        if len(re.findall(r"\.{5,}", pg)) >= 3:      # 目录页
+            continue
+        pg = re.sub(r"—\s*\d+\s*[—-]", "", pg)
+        pg = cjk_join(pg)
+        lines = [re.sub(r"[ \t\u3000]+", " ", l).strip() for l in pg.splitlines()]
+        lines = [l for l in lines if l]
+        for l in lines:
+            m = NUM_CLAUSE_RE.match(l)
+            if m and len(m.group(1)) <= 9 and not re.match(r"^\d+\.\d+\.\d+\.\d+\.\d+", l):
+                flush()
+                cur = [m.group(1), pgno, [m.group(2)]]
+                continue
+            h = NUM_HEAD_RE.match(l)
+            if h and len(l) <= 30 and not re.search(r"[，。；：、]", l):
+                flush()          # 章/节标题：结束上一条
+                cur = None
+                continue
+            if cur is not None:
+                cur[2].append(l)
+    flush()
+    lines = ["# %s" % d["title"], "",
+             "- id: %s" % d["id"], "- 文件: %s" % d["file"], "- 状态: %s" % d["status"],
+             "- 来源: 由 PDF 文字层自动摘录（tools/build_sources.py），页码为 PDF 物理页；"
+             "按文件自身编号（如 2.3.1、3.1.1.1）分条，条文比对以原文为准", ""]
+    idx = {}
+    for no, pg, body in clauses:
+        lines.append("## %s（p.%d）" % (no, pg))
+        lines.append(body)
+        lines.append("")
+        idx[no] = pg
+    return "\n".join(lines), idx
 
 
 def build_excerpts(manifest):
@@ -288,6 +349,12 @@ def build_excerpts(manifest):
     os.makedirs(outdir, exist_ok=True)
     index = {}
     for d in manifest["docs"]:
+        if d["id"] in NUM_EXCERPT_IDS and d["text_layer"]:
+            md, idx = numeric_excerpt(d)
+            with open(os.path.join(outdir, "%s.md" % d["id"]), "w", encoding="utf-8") as fh:
+                fh.write(md)
+            index[d["id"]] = idx
+            continue
         if d["id"] not in EXCERPT_IDS or not d["text_layer"]:
             continue
         p = os.path.join(ROOT, d["file"])

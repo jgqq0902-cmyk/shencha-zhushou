@@ -1,7 +1,7 @@
 {
   "file": "通用.json",
   "title": "通用审查规则（全部在办事项适用）",
-  "version": "2026.12.22-r2",
+  "version": "2026.12.22-r3",
   "applies_items": ["*"],
   "tags": {
     "#初次": "事项名称含「初次」「新办」「新设」或名称不含变更/换证/注销/备案后缀的首次申请",
@@ -14,7 +14,9 @@
       "title": "事项与受理权限匹配",
       "type": "scope",
       "method": "读取 guides.json 中该事项的 scope（适用范围）与 name；从申请文件提取项目所在地、审批/核准/备案层级、规模、业务类型，比对是否属于本事项且属本级权限；指南 scope 为「无」时以事项名称和该类法规权限条款判断。不属本级或本事项→不予受理并告知向有权限机关申请。",
-      "basis": [{"src": "guides.json", "clause": "该事项 scope / name"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 scope / name"}
+      ],
       "severity": "不予受理",
       "applies": ["*"]
     },
@@ -23,7 +25,9 @@
       "title": "申请材料齐套",
       "type": "materials",
       "method": "按 guides.json 该事项 materials 列表逐项核对实际提交材料：材料名称需实质对应（不要求标题逐字相同）；req 字段标注「仅…提供」「…不需要…不提供」的条件材料，按实际情形判 pass 或 na（na 须写明理由）；缺项→fail，并在同一条意见中一次性列出全部缺项。",
-      "basis": [{"src": "guides.json", "clause": "该事项 materials"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 materials"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -32,7 +36,9 @@
       "title": "申请人／单位名称一致",
       "type": "consistency",
       "method": "提取申请人全称，与营业执照或身份证明、申请文件、批复文件、报告／图纸封面及印章文字逐字比对（含括号全半角、有限公司字样）；任一文件出现不同名称且无变更说明→fail。",
-      "basis": [{"src": "guides.json", "clause": "该事项 materials（申请人主体材料）"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 materials（申请人主体材料）"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -41,7 +47,9 @@
       "title": "项目名称一致",
       "type": "consistency",
       "method": "提取项目全称（含标段／子项），在批复、申请文件、报告／方案／图纸封面与图签间比对；使用简称的须首次出现处注明全称；同一项目出现两个以上不同全称且非变更→fail。",
-      "basis": [{"src": "guides.json", "clause": "该事项 conditions / materials"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 conditions / materials"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -50,7 +58,9 @@
       "title": "日期顺序与证照有效期",
       "type": "validity",
       "method": "核对：前置批复日期 ≤ 报审文件日期 ≤ 申请日期；营业执照、经营许可证、资质证书、船舶登记／检验证书、体检证明等按材料清单核查是否在有效期内（以审查日期为基准）；日期逻辑矛盾或证照过期→fail。",
-      "basis": [{"src": "guides.json", "clause": "该事项 conditions / materials"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 conditions / materials"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -59,7 +69,9 @@
       "title": "委托手续",
       "type": "presence",
       "method": "判断是否委托办理：申请文件由非申请单位人员递交或材料中有委托书→核查授权委托书（委托人、被委托人、委托事项、权限、期限）及双方身份证明是否齐全、委托事项是否覆盖本次申请；未委托→判 na。",
-      "basis": [{"src": "guides.json", "clause": "该事项 materials 中「委托书及委托人、被委托人身份证明（委托时）」"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 materials 中「委托书及委托人、被委托人身份证明（委托时）」"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -68,7 +80,9 @@
       "title": "签章完整性",
       "type": "presence",
       "method": "申请书／申请表：单位盖公章、个人签名（或按指南要求）；报告／方案／图纸：编制单位盖印章及专用章（如规定），责任人签署；复印件：注明「与原件一致」并签名或盖章、注日期；应签未签、应盖未盖、仅打印姓名→fail。",
-      "basis": [{"src": "guides.json", "clause": "该事项 materials／conditions"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 materials／conditions"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -77,7 +91,9 @@
       "title": "申请书填报与附件一致",
       "type": "consistency",
       "method": "逐项抽取申请书／申请表填报字段（名称、地点、规模、数量、证照号、日期、金额等），与对应附件核对；任一字段与附件不符且无说明→fail。",
-      "basis": [{"src": "guides.json", "clause": "该事项 materials"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 materials"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -86,7 +102,9 @@
       "title": "送审版本一致",
       "type": "consistency",
       "method": "记录送审文件（报告、方案、图纸）的版次、日期、页数并锁定为审查对象；与申请文件提及的版本、封面／扉页标注比对；补正后仅审查重新登记的新版本，旧版是否仍混装→fail。",
-      "basis": [{"src": "guides.json", "clause": "该事项 conditions"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 conditions"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -95,7 +113,9 @@
       "title": "引用依据时效",
       "type": "validity",
       "method": "抽取报审文件及附件中引用的法规、规章、标准编号及令号，逐一比对 manifest.json 的 docs（现行）与 obsolete_citations（已废止／被替代）；引用了废止或旧版→fail，注明现行版本；manifest 未收录或 verified=false 的，结论标 uncertain 并说明。",
-      "basis": [{"src": "manifest.json", "clause": "docs / obsolete_citations"}],
+      "basis": [
+        {"src": "manifest.json", "clause": "docs / obsolete_citations"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     },
@@ -104,7 +124,9 @@
       "title": "法定前置要件已取得",
       "type": "validity",
       "method": "按该类法规与指南 conditions／materials 确定本次申请的前置条件（如初设批复、航评审核意见、岸线批准、海事航道意见、运力批准等），核查是否已取得、是否在有效期或有效期内、是否覆盖本次申请范围；未取得→fail；前置文件已出具但未随卷提交→按 G-02 一次性告知。",
-      "basis": [{"src": "guides.json", "clause": "该事项 conditions"}],
+      "basis": [
+        {"src": "guides.json", "clause": "该事项 conditions"}
+      ],
       "severity": "补正",
       "applies": ["*"]
     }
