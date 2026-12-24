@@ -15,7 +15,7 @@ ROOT = C.docs_root(sys.argv[1] if len(sys.argv) > 1 else None)
 if not ROOT:
     print("未找到法规依据原件目录：传参 <目录>、设环境变量 SHENCHA_DOCS_ROOT，或在 sources/config.json 填 docs_root。", file=sys.stderr)
     sys.exit(2)
-AS_OF = "2026-12-22"
+AS_OF = "2026-12-24"
 
 # ---------------------------------------------------------------- guides.json
 # (code, class, 指南所在文件夹, 文件名关键字)
@@ -193,7 +193,20 @@ GUIDE_IDS = [
     ("海事政务服务审核工作指南（第一批）", "GUIDE-MSA-REVIEW-1", "工作手册"),
     ("海务、机务管理人员最低配额表", "GUIDE-WT-QUOTA", "工作手册"),
     ("航运企业落实安全生产主体责任指南", "GUIDE-SHIP-SAFE", "规范性文件"),
+    ("通航安全保障方案编制与技术评审办法", "GUIDE-NAV-SAFE", "规范性文件"),
+    ("成都市通航水域", "GUIDE-CD-WATERS", "工作手册"),
+    ("成都港批复稿", "GUIDE-CD-PORT", "工作手册"),
 ]
+TITLE_OVERRIDES = {
+    "GUIDE-NAV-SAFE": "水上水下作业和活动通航安全保障方案编制与技术评审管理办法（海通航〔2025〕44号）",
+    "GUIDE-CD-WATERS": "成都市交通运输局关于成都市通航水域复核认定结果的公告（附认定汇总表）",
+    "GUIDE-CD-PORT": "成都港总体规划（2020年9月印发稿）",
+}
+NOTE_OVERRIDES = {
+    "GUIDE-NAV-SAFE": "海事局规范性文件：通航安全保障方案（保障措施、应急预案、责任制度）的编制内容、技术评审程序与要求",
+    "GUIDE-CD-WATERS": "通航水域（航道、通航河道、通航湖泊）复核认定结果公告及汇总表：名称、起讫点、里程、备注规划等级",
+    "GUIDE-CD-PORT": "成都市交通运输局2020年9月印发的成都港总体规划：港口现状、吞吐量预测、性质功能、岸线利用与港区布置规划",
+}
 OBSOLETE = [
     {"cited": "JTJ 300-2000", "status": "已废止", "successor": "JTS 154-2018（库内已收）", "verified": True},
     {"cited": "JTS 150-2007", "status": "已废止", "successor": "JTS/T 150-2022（库内已收）", "verified": True},
@@ -232,6 +245,11 @@ def build_manifest():
                         docs.append({"id": did, "title": os.path.splitext(fn)[0], "category": cat,
                                      "file": rel, "status": "现行", "text_layer": None, "note": ""})
                         break
+    for d in docs:
+        if d["id"] in TITLE_OVERRIDES:
+            d["title"] = TITLE_OVERRIDES[d["id"]]
+        if d["id"] in NOTE_OVERRIDES:
+            d["note"] = NOTE_OVERRIDES[d["id"]]
     # 02 标准
     for dirpath, _, files in os.walk(os.path.join(ROOT, "02 标准规范")):
         for fn in sorted(files):
@@ -258,7 +276,7 @@ def build_manifest():
         p = os.path.join(ROOT, d["file"])
         try:
             if p.lower().endswith(".pdf"):
-                r = subprocess.run(["pdftotext", "-l", "2", p, "-"], capture_output=True,
+                r = subprocess.run(["pdftotext", "-l", "4", p, "-"], capture_output=True,
                                    encoding="utf-8", errors="replace")
                 d["text_layer"] = len(r.stdout.strip()) > 40
             else:
@@ -281,9 +299,22 @@ CLAUSE_RE = re.compile(r"(?m)^\s*(第[%s]{1,6}条)\s*" % CN_NUM)
 EXCERPT_IDS = ["FL-PORT", "FL-CHANNEL", "FL-SAFE", "REG-INLAND", "REG-CHANNEL", "REG-ATON",
                "REG-WT", "REG-DGR", "REG-PORT-OP", "REG-HDGC", "REG-LOCK", "REG-WT-RULE",
                "FL-SC-PORT", "FL-SC-CHANNEL", "FL-SC-WATER", "GUIDE-SHIPREG",
-               "REG-PORT-ENGC", "REG-HP-REVIEW", "REG-SHIPREG", "REG-SHIPREG-RULE", "REG-SAFE-CONSTR"]
+               "REG-PORT-ENGC", "REG-HP-REVIEW", "REG-SHIPREG", "REG-SHIPREG-RULE", "REG-SAFE-CONSTR",
+               "GUIDE-NAV-SAFE"]
 # 按自身「1.1 / 2.3.1 / 3.1.1.1」编号分条（不是「第X条」体例）的规范性文件/指南
 NUM_EXCERPT_IDS = ["GUIDE-SHIP-SAFE"]
+# 版式 PDF 在字间插空格、条号被拆开（第 十 三条），摘录前需先收紧字间空格
+SPACED_EXCERPT_IDS = ["GUIDE-NAV-SAFE"]
+# 文字层缺字/版面串行的手工校正（仅针对摘录正文，原件不动）
+EXCERPT_BODY_FIX = {
+    "GUIDE-NAV-SAFE": [
+        ("为规范水上水下作业和活动通航安全保障方案编制与技术评审管理工作，维护通航秩序，保障通航安全，根据《中 （交通运华人民共和国水上水下作业和活动通航安全管理规定》输部令2021年第24号），制定本办法。",
+         "为规范水上水下作业和活动通航安全保障方案编制与技术评审管理工作，维护通航秩序，保障通航安全，根据《中华人民共和国水上水下作业和活动通航安全管理规定》（交通运输部令2021年第24号），制定本办法。"),
+        ("技术评审专家人数不少于人，且总数为单数。", "技术评审专家人数不少于3人，且总数为单数。"),
+        ("本办法自年月日起施行。《涉水工程 （海通航施工通航安全保障方案编制与技术评审管理办法》〔〕号）同时废止。",
+         "本办法自2025年3月20日起施行。《涉水工程施工通航安全保障方案编制与技术评审管理办法》（海通航〔2019〕147号）同时废止。"),
+    ],
+}
 
 CJK = r"\u4e00-\u9fff，。、；：？！（）《》“”‘’〔〕％%"
 NUM_CLAUSE_RE = re.compile(r"^(\d+(?:\.\d+){2,3})\s*(\S.*)$")
@@ -364,6 +395,8 @@ def build_excerpts(manifest):
         # 重新拼成带页码标记的文本
         buf, marks = [], []
         for i, pg in enumerate(pages, 1):
+            if d["id"] in SPACED_EXCERPT_IDS:
+                pg = cjk_join(pg)
             pg = re.sub(r"[ \t\u3000]+", " ", pg)
             pg = re.sub(r"\n\s*\n+", "\n", pg)
             marks.append((len("".join(buf)), i))
@@ -398,6 +431,9 @@ def build_excerpts(manifest):
                  "- 来源: 由 PDF 文字层自动摘录（tools/build_sources.py），页码为 PDF 物理页；条文比对以原文为准", ""]
         index[d["id"]] = {}
         for no, pg, body in clauses:
+            for a, b in EXCERPT_BODY_FIX.get(d["id"], []):
+                body = body.replace(a, b)
+            body = re.sub(r"\s*抄送：.*$", "", body, flags=re.S).rstrip()
             lines.append("## %s（p.%d）" % (no, pg))
             lines.append(body)
             lines.append("")

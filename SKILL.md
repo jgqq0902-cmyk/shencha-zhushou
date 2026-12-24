@@ -31,9 +31,9 @@ description: 航务海事办件资料审查助手。按 26 个在办事项的分
 
 ```
 sources/guides.json        33 个事项（26 在办 + 7 OUT）的名称、适用范围、申请条件、材料清单（含条件材料备注）
-sources/manifest.json      64 份依据：id、类别、现行状态、text_layer、工作路径；obsolete_citations 废标替代表；missing 缺库清单
+sources/manifest.json      67 份依据：id、类别、现行状态、text_layer、工作路径；obsolete_citations 废标替代表；missing 缺库清单
 sources/config.json        法规依据原件根目录候选（换电脑改这里或设 SHENCHA_DOCS_ROOT）
-sources/条文摘录/*.md       22 份法规/指南按条切分（带 PDF 页码；GUIDE-SHIP-SAFE 按 1.1／2.3.1 等自身编号）+ JTS110-7-2013.md（读图要点）+ index.json（src→条→页）
+sources/条文摘录/*.md       23 份法规/指南按条切分（带 PDF 页码；GUIDE-SHIP-SAFE 按 1.1／2.3.1 等自身编号；GUIDE-NAV-SAFE 清洗字间空格后按第X条摘录 17 条）+ JTS110-7-2013.md（读图要点）+ index.json（src→条→页）
 sources/待补依据.md         缺库、待摘录、待核事项
 rules/*.json               规则表：id、type、method、basis、severity、applies；文件级 applies_items
 extract/extract.py         材料 → 分页文本 + 扫描页清单（--images 转图；PDF 后端 poppler→PyMuPDF→pypdf 自动降级）
@@ -96,7 +96,7 @@ tools/build_sources.py     从「法规依据」目录重建 guides/manifest/条
   "applicant": "…",
   "files": [{"name": "…设计说明-12.16.pdf", "pages": 154, "version": "2026-12-16", "locked": true}],
   "rules_ver": "2026.12.22-r4",
-  "sources_as_of": "2026-12-22",
+  "sources_as_of": "2026-12-24",
   "conclusion": "补正",
   "findings": [
     {"rule": "A-F-01", "result": "fail", "page": 1, "evidence": "封面仅见项目名称与设计单位，无设计编号、册次、专用章",
